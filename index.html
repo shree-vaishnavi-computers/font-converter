@@ -2847,6 +2847,7 @@ window.svcPro = (function() {
               .replace(/ृ/g, "\uE00A")
               .replace(/त्रु/g, "\uE006")
               .replace(/त्रू/g, "\uE007")
+              .replace(/(क्ष|त्र|ज्ञ|श्र|द्ध|द्व|द्य|द्द|ट्ट|ट्ठ|ड्ड|ड्ढ|क्त|क्क|न्न|ह्न|ह्य|ह्म|झ)ि/g, "\uE00C$1")
               .replace(/त्र्य/g, "त्र\uE00B")
               .replace(/([कखगघचजझञणतथदधनपफबभमयलवशषसह])्य/g, "$1\uE00B");
             if (t !== s) u.value = t;
@@ -2893,9 +2894,8 @@ window.svcPro = (function() {
               .replace(/l(Z?)\uE00B/g, "L;$1")
               .replace(/g(Z?)\uE00B/g, "á$1")
               .replace(/\uE00B/g, "î")
-              .replace(/\{kf/g, "f{k")
-              .replace(/([)=KJ}|ÌÍÎÏÔäôéàáã])f/g, "f$1")
-              .replace(/((?:[DFHILOPRTUXY\[.'"?.\/«¶¸ºËÖè÷]|>)+)f/g, "f$1");
+              .replace(/\uE00C/g, "f")
+              .replace(/((?:[DFHILOPRTUXY\[.'"?.\/«¶¸ºËÖè÷])+)f/g, "f$1");
             if (d.value !== f) d.value = f;
             return r;
           } finally {
